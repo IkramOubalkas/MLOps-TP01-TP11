@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Controle de fraude - Flask</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fb;
+            color: #22304f;
+            margin: 0;
+        }
+        header {
+            background: #1b2a5b;
+            color: white;
+            padding: 20px;
+            font-size: 22px;
+        }
+        main {
+            max-width: 520px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border: 1px solid #e2e7f2;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #00b396;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .alerte {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fdf1f0;
+            color: #b03e38;
+        }
+        .ok {
+            margin-top: 20px;
+            padding: 15px;
+            background: #d6f1ea;
+            color: #0b4f47;
+        }
+    </style>
+</head>
+<body>
+<header>Controle de fraude — Flask</header>
+<main>
+    <h2>Verification d'une transaction</h2>
+
+    <form method="post">
+        <label>Montant (MAD)</label>
+        <input name="montant" value="{{ valeurs.montant or 1800 }}">
+
+        <label>Anciennete du compte (mois)</label>
+        <input name="anciennete" value="{{ valeurs.anciennete or 30 }}">
+
+        <label>Operations sur 24h</label>
+        <input name="freq_24h" value="{{ valeurs.freq_24h or 4 }}">
+
+        <label>Operation de nuit</label>
+        <select name="nuit">
+            <option value="1" {% if valeurs.nuit != '0' %}selected{% endif %}>Oui</option>
+            <option value="0" {% if valeurs.nuit == '0' %}selected{% endif %}>Non</option>
+        </select>
+
+        <button type="submit">Verifier</button>
+    </form>
+
+    {% if erreur %}
+        <div class="alerte">{{ erreur }}</div>
+    {% endif %}
+
+    {% if resultat %}
+        <div class="{{ 'alerte' if resultat.fraude else 'ok' }}">
+            {{ 'Fraude probable' if resultat.fraude else 'Transaction normale' }}
+            — Probabilite : {{ resultat.probabilite }}
+        </div>
+    {% endif %}
+</main>
+</body>
+</html>

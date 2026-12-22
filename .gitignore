@@ -1,0 +1,58 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# MLflow
+mlartifacts/
+mlruns/
+mlflow.db
+mlflow*.db
+
+# Datasets and trained models
+*.csv
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.skops
+*.onnx
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+
+# Local databases
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies
+node_modules/
+.expo/
+.dart_tool/
+build/
+dist/
+
+# Local configuration
+.vscode/
+.idea/
+.DS_Store
+
+# Generated outputs
+*.log
+coverage/
+htmlcov/

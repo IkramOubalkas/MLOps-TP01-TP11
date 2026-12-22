@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Controle de fraude - Django</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5fb;
+    color: #22304f;
+    margin: 0;
+}
+header {
+    background: #1b2a5b;
+    color: white;
+    padding: 18px 28px;
+    font-size: 22px;
+}
+main {
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid #e2e7f2;
+}
+input[type=number] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    box-sizing: border-box;
+}
+button {
+    padding: 12px 25px;
+    background: #00b396;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.alerte {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fdf1f0;
+    color: #b03e38;
+}
+.ok {
+    margin-top: 20px;
+    padding: 15px;
+    background: #d6f1ea;
+    color: #0b4f47;
+}
+.errorlist {color: #b03e38;}
+</style>
+</head>
+<body>
+<header>Controle de fraude ? Django</header>
+<main>
+<h2>Verification d'une transaction</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Verifier</button>
+</form>
+
+{% if erreur %}
+<div class="alerte">{{ erreur }}</div>
+{% endif %}
+
+{% if resultat %}
+<div class="{% if resultat.fraude %}alerte{% else %}ok{% endif %}">
+    <strong>
+    {% if resultat.fraude %}
+        Fraude probable
+    {% else %}
+        Transaction normale
+    {% endif %}
+    </strong>
+    <p>Probabilite : {{ resultat.probabilite }}</p>
+    <p>Version du modele : {{ resultat.version_modele }}</p>
+    <p>Reference : {{ resultat.id_requete }}</p>
+</div>
+{% endif %}
+
+</main>
+</body>
+</html>

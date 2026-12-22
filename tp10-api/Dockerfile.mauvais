@@ -1,0 +1,17 @@
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY models/ models/
+COPY api/main_securisee.py api/main_securisee.py
+
+# Mauvaise pratique : secret visible dans l'image
+ENV API_KEY=k3y-ex3mple-2026
+
+EXPOSE 8000
+
+CMD ["uvicorn", "api.main_securisee:app", "--host", "0.0.0.0", "--port", "8000"]
